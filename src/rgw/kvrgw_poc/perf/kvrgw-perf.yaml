@@ -19,6 +19,7 @@ kvrgw:
   batch_size: 10             # PutObject batch queue: max entries per commit
   batch_timeout_us: 1000     # ... or flush after this long
   batch_threads: 8           # batch-commit threads per worker
+  lane_count: 255            # P: lanes (1..255, KVRGW_LANE_COUNT). The controller pre-splits the cluster's [P] lane ranges to match before starting workers (scales in/out if they differ)
 
 # ---- common settings ------------------------------------------------------------------
 base:

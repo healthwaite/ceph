@@ -259,6 +259,10 @@ func (v *invocation) startFDB(cctx context.Context, wg *sync.WaitGroup) {
 
 func (v *invocation) execute(sigCtx, mctx, cctx context.Context, wg *sync.WaitGroup, benchStarted chan struct{}) int {
 	cfg := v.o.Cfg
+	if err := v.ensureLanes(mctx); err != nil {
+		v.fail("P: lanes: %v", err)
+		return 1
+	}
 	ws, err := v.o.Launcher.Start(mctx, cfg.WorkerCount)
 	if err != nil {
 		v.fail("starting workers: %v", err)

@@ -24,7 +24,7 @@ var flagKeys = map[string]string{
 	"threads": "threads_per_worker", "threads-per-worker": "threads_per_worker",
 	"verify-threads": "verify_threads", "tenant-name": "tenant_name",
 	"batch-size": "batch_size", "batch-timeout-us": "batch_timeout_us",
-	"batch-threads": "batch_threads", "max-inline": "max_inline", "max-kv-store": "max_kv_store",
+	"batch-threads": "batch_threads", "lane-count": "lane_count", "max-inline": "max_inline", "max-kv-store": "max_kv_store",
 	"kv-store-coalescing": "kv_store_coalescing", "report-interval-ms": "report_interval_ms",
 	"fdb-cluster-file": "fdb_cluster_file", "fdbcli-path": "fdbcli_path",
 	"fdb-sample-interval-ms": "fdb_sample_interval_ms", "fdb-status-timeout-ms": "fdb_status_timeout_ms",
@@ -147,6 +147,8 @@ func Set(c *Config, key, v string) error {
 		return i(&c.Kvrgw.BatchTimeoutUs)
 	case "batch_threads":
 		return i(&c.Kvrgw.BatchThreads)
+	case "lane_count":
+		return i(&c.Kvrgw.LaneCount)
 	case "max_inline":
 		return u32(&c.Kvrgw.MaxInline)
 	case "max_kv_store":

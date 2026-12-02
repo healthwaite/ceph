@@ -209,7 +209,7 @@ func TestKvrgwYAML(t *testing.T) {
 			t.Errorf("missing %q in\n%s", want, b)
 		}
 	}
-	if env := c.KvrgwEnv(); env[0] != "KVRGW_BATCH_SIZE=9" || len(env) != 3 {
+	if env := c.KvrgwEnv(); env[0] != "KVRGW_BATCH_SIZE=9" || len(env) != 4 || env[3] != "KVRGW_LANE_COUNT=255" {
 		t.Fatalf("%v", env)
 	}
 	ov := NewOverrides()

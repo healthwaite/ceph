@@ -101,6 +101,9 @@ type KvrgwConfig struct {
 	BatchSize         int    `yaml:"batch_size" json:"batch_size"`
 	BatchTimeoutUs    int    `yaml:"batch_timeout_us" json:"batch_timeout_us"`
 	BatchThreads      int    `yaml:"batch_threads" json:"batch_threads"`
+	// LaneCount must equal lane_count of the FDB-Config the cluster was built from (default
+	// 255); the runtime aborts without it (exported as KVRGW_LANE_COUNT).
+	LaneCount int `yaml:"lane_count" json:"lane_count"`
 }
 
 // WriteKvrgwYAML synthesizes the runtime config file the workers read via
@@ -124,6 +127,7 @@ func (c *Config) KvrgwEnv() []string {
 		fmt.Sprintf("KVRGW_BATCH_SIZE=%d", k.BatchSize),
 		fmt.Sprintf("KVRGW_BATCH_TIMEOUT_US=%d", k.BatchTimeoutUs),
 		fmt.Sprintf("KVRGW_BATCH_THREADS=%d", k.BatchThreads),
+		fmt.Sprintf("KVRGW_LANE_COUNT=%d", k.LaneCount),
 	}
 }
 
@@ -138,7 +142,7 @@ func Defaults() Config {
 		FdbStats:         true, FdbStatusRaw: true, FdbClusterFile: os.Getenv("FDB_CLUSTER_FILE"), FdbcliPath: "/opt/foundationdb/usr/bin/fdbcli",
 		FdbSampleIntervalMs: 5000, FdbStatusTimeoutMs: 3000, CpuSampleIntervalMs: 1000,
 		PageSize: 1000,
-		Kvrgw:    KvrgwConfig{MaxInline: 256, MaxKvStore: 4096, BatchSize: 5, BatchTimeoutUs: 1000, BatchThreads: 8},
+		Kvrgw:    KvrgwConfig{MaxInline: 256, MaxKvStore: 4096, BatchSize: 5, BatchTimeoutUs: 1000, BatchThreads: 8, LaneCount: 255},
 	}
 }
 
@@ -272,6 +276,9 @@ func (c *Config) Validate(command string) error {
 	}
 	if c.WorkerCount*c.ThreadsPerWorker > 65536 {
 		return fmt.Errorf("worker_count * threads_per_worker must be <= 65536")
+	}
+	if c.Kvrgw.LaneCount < 1 || c.Kvrgw.LaneCount > 255 {
+		return fmt.Errorf("kvrgw lane_count must be in 1..255 (lane_count of the FDB-Config; set it in the kvrgw: section or with --lane-count)")
 	}
 	if c.VerifyThreads < 1 {
 		return fmt.Errorf("verify_threads must be >= 1")
