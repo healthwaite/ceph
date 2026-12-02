@@ -1,6 +1,7 @@
 package controller
 
 import (
+	"fmt"
 	"reflect"
 	"strings"
 	"testing"
@@ -31,5 +32,19 @@ func TestPlanLanes(t *testing.T) {
 	}
 	if got := laneKey(5); got != `\x50\x00\x01\x00\x00\x05` {
 		t.Fatal(got)
+	}
+}
+
+func TestDataSettled(t *testing.T) {
+	mk := func(flight, queue int, healthy string) []byte {
+		return []byte(fmt.Sprintf(`{"cluster":{"data":{"moving_data":{"in_flight_bytes":%d,"in_queue_bytes":%d},"state":{"healthy":%s,"name":"x"}}}}`, flight, queue, healthy))
+	}
+	for _, c := range []struct {
+		out  []byte
+		want bool
+	}{{mk(0, 0, "true"), true}, {mk(5, 0, "true"), false}, {mk(0, 7, "true"), false}, {mk(0, 0, "false"), false}} {
+		if got, _, err := dataSettled(c.out); err != nil || got != c.want {
+			t.Fatalf("%s: got %v, %v", c.out, got, err)
+		}
 	}
 }

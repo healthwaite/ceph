@@ -26,7 +26,9 @@
 #   CONFIG        host yaml to use instead of the one in the image (mounted over ./kvrgw-perf.yaml)
 #   RESULTS_DIR   host results dir, as for kvrgw-perf-run.sh   (default <this dir>/perf-results)
 #   SUITE_DIR     host directory for this suite, must be inside RESULTS_DIR
-#   REPORT_ARGS   extra arguments for every `report`, e.g. "--warmup 10s --detailed"
+#   REPORT_ARGS   arguments for every `report`, replacing the defaults (default: "--detailed --warmup 1h
+#                 --window 10m" for the 12h runs and run-list-delete-multi, "--detailed --warmup 2m
+#                 --window 2m" for run-list-objects)
 #   ONLY          space-separated subset of steps to run, by label (default: all); the labels are
 #                 the run-* section names plus run-list-objects-single-thread
 # A failing run-* is recorded and the suite carries on; a failing load stops it. The exit status
@@ -83,7 +85,17 @@ labels=()
 for st in "${steps[@]}"; do labels+=("${st%%|*}"); done
 
 log "suite $suite: load, ${labels[*]}"
-log "extra args: $* ; report args: ${REPORT_ARGS:-<none>}"
+log "extra args: $* ; report args: ${REPORT_ARGS:-<per command defaults>}"
+
+report_args() {   # report_args <command>
+    if [ -n "${REPORT_ARGS:-}" ]; then
+        echo "$REPORT_ARGS"
+    elif [ "$1" = run-list-objects ]; then
+        echo "--detailed --warmup 2m --window 2m"
+    else
+        echo "--detailed --warmup 1h --window 10m"
+    fi
+}
 
 failed=()
 n=0
@@ -97,7 +109,7 @@ step() {   # step <label> <command> [flags]   (runs the benchmark, then its repo
     log "$name exit status $rc"
     if [ -d "$SUITE_DIR/$name" ] && [ "$cmd" != load ]; then
         # shellcheck disable=SC2086
-        "$runner" kvrgw-perf report "$cdir/$name" ${REPORT_ARGS:-} 2>&1 | tee "$SUITE_DIR/reports/$name.txt"
+        "$runner" kvrgw-perf report "$cdir/$name" $(report_args "$cmd") 2>&1 | tee "$SUITE_DIR/reports/$name.txt"
         [ "${PIPESTATUS[0]}" -eq 0 ] || { log "$name: report failed"; failed+=("$name(report)"); }
     fi
     [ "$rc" -eq 0 ] || failed+=("$name")

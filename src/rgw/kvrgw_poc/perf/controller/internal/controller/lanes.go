@@ -147,5 +147,81 @@ func (v *invocation) ensureLanes(ctx context.Context) error {
 	if len(planLanes(after, want)) != 0 || len(after) != want {
 		return fmt.Errorf("configured [P] lanes differ from 0..%d after rangeconfig (found %d lane range(s))", want-1, len(after))
 	}
-	return nil
+	return v.waitDataSettled(ctx, run)
+}
+
+// settleTimeout bounds how long the run waits for data distribution to finish after the lane
+// ranges changed.
+const settleTimeout = 30 * time.Minute
+
+// dataSettled reports whether `status json` shows the cluster healthy with no data being
+// moved or queued to move.
+func dataSettled(status []byte) (bool, string, error) {
+	i := bytes.IndexByte(status, '{')
+	if i < 0 {
+		return false, "", fmt.Errorf("no JSON in status output")
+	}
+	var doc struct {
+		Cluster struct {
+			Data struct {
+				MovingData struct {
+					InFlight int64 `json:"in_flight_bytes"`
+					InQueue  int64 `json:"in_queue_bytes"`
+				} `json:"moving_data"`
+				State struct {
+					Healthy bool   `json:"healthy"`
+					Name    string `json:"name"`
+				} `json:"state"`
+			} `json:"data"`
+		} `json:"cluster"`
+	}
+	if err := json.Unmarshal(status[i:], &doc); err != nil {
+		return false, "", err
+	}
+	d := doc.Cluster.Data
+	msg := fmt.Sprintf("state=%s in_flight=%dB in_queue=%dB", d.State.Name, d.MovingData.InFlight, d.MovingData.InQueue)
+	return d.State.Healthy && d.MovingData.InFlight == 0 && d.MovingData.InQueue == 0, msg, nil
+}
+
+// waitDataSettled blocks until data distribution has finished reacting to the new lane
+// ranges. Starting the load while it is still moving data makes storage servers fall behind
+// (FDB_PROCESS_BEHIND).
+func (v *invocation) waitDataSettled(ctx context.Context, run func(string) ([]byte, error)) error {
+	deadline := time.Now().Add(settleTimeout)
+	var last time.Time
+	stable := 0
+	for {
+		out, err := run("status json")
+		if err == nil {
+			var ok bool
+			var msg string
+			if ok, msg, err = dataSettled(out); err == nil {
+				if ok {
+					stable++
+					if stable >= 3 { // moving_data can read zero between two relocations
+						fmt.Fprintf(v.out, "P: lanes: data distribution settled (%s)\n", msg)
+						return nil
+					}
+				} else {
+					stable = 0
+					if time.Since(last) >= 30*time.Second {
+						fmt.Fprintf(v.out, "P: lanes: waiting for data distribution to settle (%s)...\n", msg)
+						last = time.Now()
+					}
+				}
+			}
+		}
+		if err != nil {
+			stable = 0
+			v.lg.Printf("lane settle: %v", err)
+		}
+		if time.Now().After(deadline) {
+			return fmt.Errorf("data distribution did not settle within %s after changing the lane ranges", settleTimeout)
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(5 * time.Second):
+		}
+	}
 }
