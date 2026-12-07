@@ -92,6 +92,7 @@ deploy: save
 	ssh "$(DEPLOY_HOST)" mkdir -p "$(DEPLOY_DIR)"
 	rsync -av --partial --progress \
 		"$(TARBALL)" "$(DIST)/kvrgw-perf.image" "$(PERF_DIR)/deploy/kvrgw-perf-run.sh" "$(PERF_DIR)/deploy/kvrgw-perf-suite.sh" \
+		"$(PERF_DIR)/deploy/kvrgw-perf-suite-2billion.sh" "$(PERF_DIR)/kvrgw-perf-2billion.yaml" \
 		"$(DEPLOY_HOST):$(DEPLOY_DIR)/"
 	@echo "On $(DEPLOY_HOST): cd $(DEPLOY_DIR) && ./kvrgw-perf-run.sh"
 
