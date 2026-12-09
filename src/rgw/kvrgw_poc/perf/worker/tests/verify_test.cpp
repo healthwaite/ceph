@@ -237,6 +237,51 @@ static void test_load_unexpected_for_delete()
   CHECK(r.expected == 5 && r.found == 5 && r.missing == 0);
 }
 
+// run-list-delete-multi's check: a bucket holding load keys and put keys from an earlier
+// run-put-object, of which some of each were deleted. Only the deleted load ids are tracked
+// (as a bitset); put keys must not affect the result. The deleted count (load + put keys)
+// exceeding the number of load keys must not cause a failure (the 2-billion suite bug).
+static void test_load_after_mixed_delete()
+{
+  const auto prefixes = prefix_items(8);
+  FakeLister l;
+  for (uint64_t i = 0; i < 20; ++i) l.add(load_key(i, 8));
+  for (uint64_t c = 0; c < 40; ++c) l.add(put_key(1700000000, 3, c, 8));
+  AtomicBitset deleted(20);
+  // "Delete" the first 45 listed keys, whatever their kind, marking only the load ids.
+  std::vector<std::string> gone(l.keys.begin(), l.keys.begin() + 45);
+  uint64_t deleted_load = 0;
+  for (const auto &k : gone) {
+    l.keys.erase(std::find(l.keys.begin(), l.keys.end(), k));
+    if (k.size() == load_key_len(8)) {
+      deleted.test_and_set(*parse_key_id(k));
+      ++deleted_load;
+    }
+  }
+  CHECK(gone.size() > 20 && deleted_load > 0 && deleted_load < 20);
+  LoadSpace sp = space(0, 20);
+  sp.expected_present = [&](uint64_t id) { return !deleted.test(id); };
+  {
+    Failures f;
+    auto r = verify_bucket_load(l, "b", sp, prefixes, 3, f);
+    CHECK(r.expected == 20 - deleted_load && r.found == r.expected && r.missing == 0);
+    CHECK(f.bad_key + f.out_of_range + f.unexpected + f.duplicate + f.other == 0);
+    CHECK(f.keys_checked == 60 - 45);
+  }
+  // A kept load key that disappears is missing; a deleted one that comes back is unexpected.
+  uint64_t kept = 0, del = 0;
+  while (deleted.test(kept)) ++kept;
+  while (!deleted.test(del)) ++del;
+  l.keys.erase(std::find(l.keys.begin(), l.keys.end(), load_key(kept, 8)));
+  l.add(load_key(del, 8));
+  {
+    Failures f;
+    auto r = verify_bucket_load(l, "b", sp, prefixes, 3, f);
+    CHECK(r.missing == 1 && r.missing_keys.size() == 1 && r.missing_keys[0] == load_key(kept, 8));
+    CHECK(f.unexpected == 1);
+  }
+}
+
 static void test_put()
 {
   const auto prefixes = prefix_items(8);
@@ -284,6 +329,7 @@ int main()
   test_bitset_concurrent();
   test_load_ok_missing_dup();
   test_load_unexpected_for_delete();
+  test_load_after_mixed_delete();
   test_put();
   test_versions_formula();
   test_version_scan();

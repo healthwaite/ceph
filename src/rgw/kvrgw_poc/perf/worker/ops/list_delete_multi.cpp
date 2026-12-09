@@ -3,9 +3,10 @@
 #include "ops.hpp"
 
 #include "error_codes.hpp"
+#include "verify.hpp"
 
-#include <algorithm>
 #include <atomic>
+#include <map>
 #include <memory>
 
 namespace perfw {
@@ -19,8 +20,13 @@ class ListDeleteMultiOp : public Operation {
     if (ctx.cfg.padding_bytes < 2) return "run-list-delete-multi needs padding_bytes >= 2";
     mine_ = my_buckets(ctx);
     deleted_.assign(static_cast<size_t>(ctx.cfg.threads_per_worker), 0);
-    deleted_per_bucket_ = std::make_unique<std::atomic<uint64_t>[]>(ctx.cfg.num_buckets);
-    for (uint64_t b = 0; b < ctx.cfg.num_buckets; ++b) deleted_per_bucket_[b] = 0;
+    // One bit per loaded id of each owned bucket, set when that load key is deleted. The bucket
+    // can also hold run-put-object keys (and keys of any other form); those are deleted too, but
+    // only the load keys are tracked, as only they can be checked afterwards.
+    deleted_ids_.clear();
+    for (uint64_t b : mine_) {
+      deleted_ids_.emplace(b, AtomicBitset(bucket_range(b, ctx.cfg.num_buckets, ctx.cfg.num_objects).count));
+    }
     return check_buckets(ctx, mine_);
   }
 
@@ -106,46 +112,37 @@ class ListDeleteMultiOp : public Operation {
       ts.add_units(Metric::KeysDeleted, keys.size());
       total_deleted += keys.size();
       deleted_[static_cast<size_t>(tid)] = total_deleted;
-      deleted_per_bucket_[b].fetch_add(keys.size());
+      record_deleted_load_keys(ctx, b, keys);
       if (more) token = std::move(res.next_continuation_token); else next_prefix();
     }
   }
 
   std::vector<uint64_t> thread_counts() const override { return deleted_; }
 
-  // Which keys were deleted is not an id range, so check counts: each bucket must hold exactly
-  // (loaded keys - keys this run deleted from it). Every listed key must still be a valid load
-  // key (verify_bucket_load checks that), so a wrong count shows as missing or unexpected keys.
+  // Every load key this run deleted must be gone and every other load key must still be there.
+  // verify_bucket_load checks exactly that with expected_present = "not deleted": a deleted key
+  // that is still listed counts as unexpected, a kept key that is not listed as missing. Put keys
+  // are skipped (their number before the run is unknown), so the progress total is left unknown.
   std::string verify(RunContext &ctx, const std::vector<uint64_t> &, VerifyReport *out) override
   {
     Failures f(ctx.verify_keys_checked);
-    const auto prefixes = prefix_items(ctx.cfg.padding_bytes);
-    uint64_t total = 0;
-    for (uint64_t b : mine_) {
-      total += bucket_range(b, ctx.cfg.num_buckets, ctx.cfg.num_objects).count -
-               deleted_per_bucket_[b].load();
+    if (const uint64_t n = redeleted_.load(); n > 0) {
+      f.duplicate += n;
+      f.sample(std::to_string(n) + " load keys were deleted more than once (listed again after a "
+               "successful delete_multi)");
     }
-    ctx.verify_keys_total = total;
+    const auto prefixes = prefix_items(ctx.cfg.padding_bytes);
+    ctx.verify_keys_total = 0;
     for (uint64_t b : mine_) {
       ServiceLister lister(*ctx.svc, ctx.tenant, ctx.bucket(b));
       const Range r = bucket_range(b, ctx.cfg.num_buckets, ctx.cfg.num_objects);
+      const AtomicBitset &deleted = deleted_ids_.at(b);
       LoadSpace sp;
       sp.start = r.start;
       sp.count = r.count;
       sp.padding = ctx.cfg.padding_bytes;
-      BucketResult res = verify_bucket_load(lister, ctx.bucket(b), sp, prefixes, ctx.cfg.verify_threads, f);
-      // verify_bucket_load expects every id; the deleted ones show as "missing". Re-express the
-      // result against the expected remaining count.
-      const uint64_t deleted = deleted_per_bucket_[b].load();
-      res.expected = r.count - std::min(deleted, r.count);
-      res.missing = res.expected > res.found ? res.expected - res.found : 0;
-      res.missing_keys.clear();  // the deleted set is unknown, so there is nothing useful to list
-      if (res.found > res.expected) {
-        f.unexpected += res.found - res.expected;
-        f.sample("more keys than expected in " + ctx.bucket(b) + ": found " + std::to_string(res.found) +
-                 ", expected " + std::to_string(res.expected));
-      }
-      out->buckets.push_back(std::move(res));
+      sp.expected_present = [&deleted, start = r.start](uint64_t id) { return !deleted.test(id - start); };
+      out->buckets.push_back(verify_bucket_load(lister, ctx.bucket(b), sp, prefixes, ctx.cfg.verify_threads, f));
     }
     out->take(f);
     return {};
@@ -160,9 +157,25 @@ class ListDeleteMultiOp : public Operation {
     return owned_buckets(ctx.worker_index, ctx.worker_count, ctx.cfg.num_buckets);
   }
 
+  // Marks the load keys among `keys` (just deleted from bucket b) in deleted_ids_. Keys of any
+  // other form are not tracked; verify skips put keys and reports anything else as a bad key.
+  void record_deleted_load_keys(const RunContext &ctx, uint64_t b, const std::vector<std::string> &keys)
+  {
+    const Range r = bucket_range(b, ctx.cfg.num_buckets, ctx.cfg.num_objects);
+    AtomicBitset &deleted = deleted_ids_.at(b);
+    const size_t len = load_key_len(ctx.cfg.padding_bytes);
+    for (const auto &k : keys) {
+      if (k.size() != len) continue;
+      const auto id = parse_key_id(k);
+      if (!id || *id < r.start || *id >= r.start + r.count || k != load_key(*id, ctx.cfg.padding_bytes)) continue;
+      if (deleted.test_and_set(*id - r.start)) ++redeleted_;
+    }
+  }
+
   std::vector<uint64_t> mine_;
   std::vector<uint64_t> deleted_;  // per local thread
-  std::unique_ptr<std::atomic<uint64_t>[]> deleted_per_bucket_;
+  std::map<uint64_t, AtomicBitset> deleted_ids_;  // owned bucket -> deleted load ids (id - start)
+  std::atomic<uint64_t> redeleted_{0};
 };
 
 }  // namespace
