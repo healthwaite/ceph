@@ -1,0 +1,8 @@
+unix_ts_ms,event
+1796705185347,invocation_start
+1796705186595,init_done
+1796705187595,benchmark_start
+1796706387606,benchmark_end
+1796706387606,verify_start
+1796708179345,verify_end
+1796708179547,invocation_end

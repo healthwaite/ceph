@@ -1,0 +1,196 @@
+==========================================================================
+ kvrgw-perf report: 02-run-list-objects-single-thread
+==========================================================================
+ Operation : run-list-objects      Workers: 1 x 1 threads   Buckets: 1
+ Benchmark : 03:55:48Z -> 04:15:48Z (1200s)   Warmup skipped: first 2m0s
+ Analysed  : 03:57:48Z -> 04:15:48Z (9 windows of 2m0s)
+ Verify    : PASS  (1 buckets, 0 missing, 0 duplicates, took 30m35.89s)
+ Errors    : 0
+
+==========================================================================
+ CLIENT OPS
+==========================================================================
+
+ Per-window statistics   9 windows of 2m0s, merged across workers
+ ------------------------------------------------------------------------
+ (each row is measured once per window; min/max/avg/median/pXX/dev% are taken across those windows)
+
+ list_objects            min      max      avg   median      p90      p95      p99    dev%
+ ops/sec                 406      418      412      412      418      418      418    0.0%
+ mean_ms                2.34     2.41     2.37     2.38     2.40     2.41     2.41    0.0%
+ p50_ms                 1.94     1.97     1.95     1.97     1.97     1.97     1.97    0.0%
+ p99_ms                 6.34     6.59     6.45     6.46     6.49     6.54     6.58    0.0%
+ errors/win                0        0        0        0        0        0        0    0.0%
+
+ keys_listed             min      max      avg   median      p90      p95      p99    dev%
+ keys/sec            406,117  418,479  412,497  412,038  417,829  418,154  418,414    0.0%
+
+ Run totals   18m0.003s analysed, all windows merged
+ ------------------------------------------------------------------------
+ (percentiles come from the merged latency histogram; mean is count-weighted)
+
+ op                         ops   errors  avg ops/s  mean_ms   p50_ms   p90_ms   p99_ms  p999_ms
+ list_objects           445,499        0        412     2.37     1.97     3.62     6.46     7.74
+
+ op                         keys    avg keys/s
+ keys_listed         445,497,397       412,496
+
+==========================================================================
+ WORKER CPU
+==========================================================================
+
+ Per-window statistics   9 windows of 2m0s, cores
+ ------------------------------------------------------------------------
+ (each row is the mean of the CPU samples in each window; min/max/avg/median/pXX/dev% are taken across those windows)
+
+                         min      max      avg   median      p90      p95      p99    dev%
+ worker 0               0.19     0.21     0.20     0.21     0.21     0.21     0.21    0.0%
+ system (host)          0.21     0.24     0.23     0.23     0.24     0.24     0.24    0.0%
+
+ Run totals   18m0.003s analysed, 216 samples at ~5s
+ ------------------------------------------------------------------------
+ (averages over every CPU sample in the run; "all workers" sums the per-worker averages)
+
+ source               avg cores
+ worker 0                  0.20
+ system (host)             0.23
+
+ client CPU efficiency: 2,017 ops/s per core   (412 ops/s / 0.20 cores, list_objects)
+
+==========================================================================
+ SERVER-SIDE KVRGW
+==========================================================================
+
+ Per-window statistics   9 windows of 2m0s, summed over workers
+ ------------------------------------------------------------------------
+ (each row is measured once per window; min/max/avg/median/pXX/dev% are taken across those windows)
+ (latency and size rows are per-window means; the library exposes sums and counts, not histograms)
+
+ txn                     min      max      avg   median      p90      p95      p99    dev%
+ retries/win               0        0        0        0        0        0        0    0.0%
+ hard_fails/win            0        0        0        0        0        0        0    0.0%
+
+ Run totals   18m0.003s analysed, summed over workers
+ ------------------------------------------------------------------------
+ (op counts and latencies are in CLIENT OPS (the harness's own measurements); this section only has what the library alone knows)
+
+
+ txn                    retries hard_failures
+                              0             0
+ server errors: none
+
+==========================================================================
+ FDB CLUSTER
+==========================================================================
+
+ Per-window statistics   9 windows of 2m0s
+ ------------------------------------------------------------------------
+ (each row is the mean of the FDB status samples in each window; min/max/avg/median/pXX/dev% are taken across those windows)
+
+                             min      max      avg   median      p90      p95      p99    dev%
+ txn/s                         0     0.10     0.04        0     0.10     0.10     0.10    0.0%
+ reads/s                     806      874      834      834      861      867      873    0.0%
+ writes/s                      0        0        0        0        0        0        0    0.0%
+ conflicts/s                   0        0        0        0        0        0        0    0.0%
+ worst SS queue (MB)        0.00     0.00     0.00     0.00     0.00     0.00     0.00   77.8%
+ durability lag (s)         5.06     5.09     5.07     5.07     5.09     5.09     5.09    0.0%
+
+ Run totals   18m0.003s analysed, 36 samples at ~30s
+ ------------------------------------------------------------------------
+ (each row summarises every FDB status sample in the run)
+
+                             min      max      avg   median
+ txn/s                         0     0.20     0.04        0
+ reads/s                     679      933      834      839
+ writes/s                      0        0        0        0
+ conflicts/s                   0        0        0        0
+ worst SS queue (MB)        0.00     0.00     0.00     0.00
+ durability lag (s)         5.02     5.14     5.07     5.07
+
+ Disk space used
+ ------------------------------------------------------------------------
+ (total_disk_used_bytes from FDB status, summed over the cluster, including replicas)
+
+ start 8179.7GB   end 8182.5GB   change +2.8GB
+
+ Cluster configuration   at start of run
+ ------------------------------------------------------------------------
+ (cores is the CPU in use at the start; a process holding several roles counts under each)
+
+ role                   cores  procs
+ storage                 1.21     90
+ log                     0.17      8
+ grv_proxy               0.10      3
+ coordinator             0.09      5
+ ratekeeper              0.05      1
+ commit_proxy            0.03      3
+ cluster_controller      0.02      1
+ resolver                0.01      3
+ data_distributor        0.01      1
+ master                  0.01      1
+ none                    0.01      3
+ consistency_scan        0.00      1
+
+==========================================================================
+ FDB BY ROLE
+==========================================================================
+
+ SS  (90)   in/dur=0.0-0.0x   lag=0.2-0.7s   cpu=0.01-0.02   mem=9.4GB-13.0GB
+ LOG (8)   input=0B/s   q_disk=817MB-1.1GB   cpu=0.02-0.02
+
+ CPU by role   18m0.003s analysed, 36 samples at ~30s
+ ------------------------------------------------------------------------
+ (mean cores per process over the run; a process holding several roles counts under each role and once in the total)
+
+ role                   cores  procs  avg/proc
+ storage                 1.33     90     0.015
+ log                     0.17      8     0.021
+ grv_proxy               0.10      3     0.034
+ coordinator             0.08      5     0.016
+ ratekeeper              0.05      1     0.049
+ commit_proxy            0.03      3     0.009
+ resolver                0.01      3     0.005
+ master                  0.01      1     0.014
+ data_distributor        0.01      1     0.014
+ none                    0.01      3     0.004
+ cluster_controller      0.01      1     0.011
+ consistency_scan        0.00      1     0.003
+ total                   1.75    115     0.015   44963.57 cores per 1,000 committed txn/s
+
+ Storage CPU spread (cores/process): min=0.011 median=0.015 mean=0.015 max=0.020 stddev=0.002
+   max/median 1.4x   hottest: 192.0.2.3:4520 0.02, 192.0.2.1:4518 0.02, 192.0.2.5:4519 0.02
+
+ CPU per-window statistics   9 windows of 2m0s
+ ------------------------------------------------------------------------
+ (each row is the mean of the FDB CPU samples in each window; min/max/avg/median/pXX/dev% are taken across those windows)
+
+                               min      max      avg   median      p90      p95      p99    dev%
+ total (cores)                1.72     1.79     1.75     1.74     1.78     1.78     1.78    0.0%
+ storage (cores)              1.30     1.37     1.33     1.32     1.36     1.37     1.37    0.0%
+ log (cores)                  0.17     0.17     0.17     0.17     0.17     0.17     0.17    0.0%
+ storage max/median           2.14     3.89     2.72     2.31     3.84     3.86     3.88   33.3%
+ hottest storage (cores)      0.03     0.04     0.03     0.03     0.04     0.04     0.04   33.3%
+
+ FDB per-role statistics   9 windows of 2m0s
+ ------------------------------------------------------------------------
+ (cpu and disk rows pool each process's mean in each window (n = processes x windows))
+ (hottest/median: in each window the busiest process over the median one (n = windows))
+ (min/max/avg/median/pXX are taken across the pool; a process holding several roles counts under each)
+
+                                                     n      min      max      avg   median      p90      p95      p99
+ storage      (90)  cpu (cores)                    810     0.01     0.04     0.01     0.01     0.02     0.02     0.03
+ storage      (90)  cpu hottest/median               9     2.14     3.89     2.72     2.31     3.84     3.86     3.88
+ storage      (90)  disk busy (%)                  810      0.6     21.6      3.3      1.1      8.1      9.1     13.4
+ storage      (90)  disk busy hottest/median         9     7.86    22.08    12.58     9.76    21.05    21.56    21.97
+ log          (8)   cpu (cores)                     72     0.02     0.02     0.02     0.02     0.02     0.02     0.02
+ log          (8)   disk busy (%)                   72      0.7      1.2      0.9      0.9      1.1      1.2      1.2
+ grv_proxy    (3)   cpu (cores)                     27     0.03     0.04     0.03     0.03     0.03     0.03     0.04
+ commit_proxy (3)   cpu (cores)                     27     0.01     0.01     0.01     0.01     0.01     0.01     0.01
+ resolver     (3)   cpu (cores)                     27     0.00     0.01     0.00     0.00     0.01     0.01     0.01
+
+==========================================================================
+ HEALTH
+==========================================================================
+
+ [OK] durability kept up with input on all storage servers
+ [OK] TLog queue stable (first half 897MB, second half 897MB)

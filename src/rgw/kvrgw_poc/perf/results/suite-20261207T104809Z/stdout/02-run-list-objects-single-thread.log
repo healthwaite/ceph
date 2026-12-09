@@ -1,0 +1,331 @@
+kvrgw-perf run-list-objects -> /work/perf-results/suite-20261207T104809Z/02-run-list-objects-single-thread
+FDB cluster configuration (CPU at start):
+  role                   cores  procs
+  storage                 1.21     90
+  log                     0.17      8
+  grv_proxy               0.10      3
+  coordinator             0.09      5
+  ratekeeper              0.05      1
+  commit_proxy            0.03      3
+  cluster_controller      0.02      1
+  resolver                0.01      3
+  data_distributor        0.01      1
+  master                  0.01      1
+  none                    0.01      3
+  consistency_scan        0.00      1
+FDB disk used at start: 8.18TB
+P: lanes: 255 lane range(s) already configured
+initialising 1 worker(s) x 1 thread(s)...
+benchmark starting in 1s (1 workers x 1 threads)
+[t=0s] list_objects 407 ops/s total=4,074 p50=2.00ms p99=6.46ms err=0 | keys_listed 407,400/s total=4,074,000
+[t=10s] list_objects 407 ops/s total=8,141 p50=2.00ms p99=6.72ms err=0 | keys_listed 406,700/s total=8,141,000
+[t=20s] list_objects 407 ops/s total=12,211 p50=2.00ms p99=6.46ms err=0 | keys_listed 407,000/s total=12,211,000
+[t=30s] list_objects 414 ops/s total=16,347 p50=1.94ms p99=6.34ms err=0 | keys_listed 413,600/s total=16,347,000
+[t=40s] list_objects 408 ops/s total=20,422 p50=1.97ms p99=6.72ms err=0 | keys_listed 407,500/s total=20,422,000
+[t=50s] list_objects 413 ops/s total=24,554 p50=1.94ms p99=6.59ms err=0 | keys_listed 413,200/s total=24,554,000
+[t=60s] list_objects 421 ops/s total=28,766 p50=1.90ms p99=6.46ms err=0 | keys_listed 421,200/s total=28,766,000
+[t=70s] list_objects 407 ops/s total=32,839 p50=2.00ms p99=6.46ms err=0 | keys_listed 407,300/s total=32,839,000
+[t=80s] list_objects 418 ops/s total=37,018 p50=1.97ms p99=6.21ms err=0 | keys_listed 417,900/s total=37,018,000
+[t=90s] list_objects 409 ops/s total=41,110 p50=2.00ms p99=6.34ms err=0 | keys_listed 409,200/s total=41,110,000
+[t=100s] list_objects 424 ops/s total=45,345 p50=1.94ms p99=6.21ms err=0 | keys_listed 423,500/s total=45,345,000
+[t=110s] list_objects 413 ops/s total=49,474 p50=2.03ms p99=6.08ms err=0 | keys_listed 412,900/s total=49,474,000
+[t=120s] list_objects 418 ops/s total=53,656 p50=2.00ms p99=6.08ms err=0 | keys_listed 418,200/s total=53,656,000
+[t=130s] list_objects 406 ops/s total=57,712 p50=1.94ms p99=6.85ms err=0 | keys_listed 405,600/s total=57,712,000
+[t=140s] list_objects 394 ops/s total=61,649 p50=2.03ms p99=6.59ms err=0 | keys_listed 393,700/s total=61,649,000
+[t=150s] list_objects 403 ops/s total=65,680 p50=2.03ms p99=6.34ms err=0 | keys_listed 403,100/s total=65,680,000
+[t=160s] list_objects 408 ops/s total=69,760 p50=1.97ms p99=6.46ms err=0 | keys_listed 408,000/s total=69,760,000
+[t=170s] list_objects 394 ops/s total=73,700 p50=1.97ms p99=6.46ms err=0 | keys_listed 394,000/s total=73,700,000
+[t=180s] list_objects 411 ops/s total=77,810 p50=1.94ms p99=6.34ms err=0 | keys_listed 411,000/s total=77,810,000
+[t=190s] list_objects 414 ops/s total=81,952 p50=2.00ms p99=6.21ms err=0 | keys_listed 414,200/s total=81,952,000
+[t=200s] list_objects 417 ops/s total=86,118 p50=2.00ms p99=6.21ms err=0 | keys_listed 416,600/s total=86,118,000
+[t=210s] list_objects 404 ops/s total=90,161 p50=1.97ms p99=6.46ms err=0 | keys_listed 404,300/s total=90,161,000
+[t=220s] list_objects 409 ops/s total=94,246 p50=1.97ms p99=6.46ms err=0 | keys_listed 408,500/s total=94,246,000
+[t=230s] list_objects 396 ops/s total=98,208 p50=2.00ms p99=6.72ms err=0 | keys_listed 396,200/s total=98,208,000
+[t=240s] list_objects 408 ops/s total=102,283 p50=1.90ms p99=6.34ms err=0 | keys_listed 407,500/s total=102,283,000
+[t=250s] list_objects 422 ops/s total=106,506 p50=1.90ms p99=6.34ms err=0 | keys_listed 422,243/s total=106,505,427
+[t=260s] list_objects 411 ops/s total=110,612 p50=1.94ms p99=6.34ms err=0 | keys_listed 410,600/s total=110,611,427
+[t=270s] list_objects 406 ops/s total=114,668 p50=1.94ms p99=6.34ms err=0 | keys_listed 405,600/s total=114,667,427
+[t=280s] list_objects 414 ops/s total=118,812 p50=2.00ms p99=6.34ms err=0 | keys_listed 414,400/s total=118,811,427
+[t=290s] list_objects 423 ops/s total=123,039 p50=1.90ms p99=5.95ms err=0 | keys_listed 422,700/s total=123,038,427
+[t=300s] list_objects 421 ops/s total=127,247 p50=1.90ms p99=6.21ms err=0 | keys_listed 420,800/s total=127,246,427
+[t=310s] list_objects 428 ops/s total=131,522 p50=1.94ms p99=6.21ms err=0 | keys_listed 427,500/s total=131,521,427
+[t=320s] list_objects 417 ops/s total=135,690 p50=2.00ms p99=6.46ms err=0 | keys_listed 416,800/s total=135,689,427
+[t=330s] list_objects 420 ops/s total=139,886 p50=1.94ms p99=6.34ms err=0 | keys_listed 419,600/s total=139,885,427
+[t=340s] list_objects 429 ops/s total=144,171 p50=1.90ms p99=6.21ms err=0 | keys_listed 428,500/s total=144,170,427
+[t=350s] list_objects 426 ops/s total=148,426 p50=1.87ms p99=6.08ms err=0 | keys_listed 425,500/s total=148,425,427
+[t=360s] list_objects 421 ops/s total=152,632 p50=1.94ms p99=6.59ms err=0 | keys_listed 420,600/s total=152,631,427
+[t=370s] list_objects 418 ops/s total=156,807 p50=1.87ms p99=6.72ms err=0 | keys_listed 417,500/s total=156,806,427
+[t=380s] list_objects 429 ops/s total=161,094 p50=1.94ms p99=6.34ms err=0 | keys_listed 428,700/s total=161,093,427
+[t=390s] list_objects 420 ops/s total=165,296 p50=1.94ms p99=6.21ms err=0 | keys_listed 420,200/s total=165,295,427
+[t=400s] list_objects 416 ops/s total=169,452 p50=1.94ms p99=6.34ms err=0 | keys_listed 415,600/s total=169,451,427
+[t=410s] list_objects 404 ops/s total=173,488 p50=1.94ms p99=6.72ms err=0 | keys_listed 403,600/s total=173,487,427
+[t=420s] list_objects 421 ops/s total=177,696 p50=1.94ms p99=6.21ms err=0 | keys_listed 420,800/s total=177,695,427
+[t=430s] list_objects 405 ops/s total=181,748 p50=2.00ms p99=6.72ms err=0 | keys_listed 405,200/s total=181,747,427
+[t=440s] list_objects 412 ops/s total=185,867 p50=1.97ms p99=6.46ms err=0 | keys_listed 411,900/s total=185,866,427
+[t=450s] list_objects 415 ops/s total=190,017 p50=1.97ms p99=6.46ms err=0 | keys_listed 415,000/s total=190,016,427
+[t=460s] list_objects 412 ops/s total=194,137 p50=1.97ms p99=6.46ms err=0 | keys_listed 412,000/s total=194,136,427
+[t=470s] list_objects 409 ops/s total=198,229 p50=1.97ms p99=6.34ms err=0 | keys_listed 409,200/s total=198,228,427
+[t=480s] list_objects 412 ops/s total=202,347 p50=1.94ms p99=6.59ms err=0 | keys_listed 411,800/s total=202,346,427
+[t=490s] list_objects 413 ops/s total=206,473 p50=2.00ms p99=6.34ms err=0 | keys_listed 412,600/s total=206,472,427
+[t=500s] list_objects 422 ops/s total=210,688 p50=1.90ms p99=6.21ms err=0 | keys_listed 421,451/s total=210,686,936
+[t=510s] list_objects 414 ops/s total=214,827 p50=1.94ms p99=6.34ms err=0 | keys_listed 413,900/s total=214,825,936
+[t=520s] list_objects 421 ops/s total=219,036 p50=1.94ms p99=6.08ms err=0 | keys_listed 420,900/s total=219,034,936
+[t=530s] list_objects 411 ops/s total=223,149 p50=2.03ms p99=6.46ms err=0 | keys_listed 411,300/s total=223,147,936
+[t=540s] list_objects 412 ops/s total=227,273 p50=2.00ms p99=6.21ms err=0 | keys_listed 412,400/s total=227,271,936
+[t=550s] list_objects 405 ops/s total=231,323 p50=1.94ms p99=6.72ms err=0 | keys_listed 405,000/s total=231,321,936
+[t=560s] list_objects 406 ops/s total=235,379 p50=1.97ms p99=6.46ms err=0 | keys_listed 405,600/s total=235,377,936
+[t=570s] list_objects 406 ops/s total=239,437 p50=2.08ms p99=6.34ms err=0 | keys_listed 405,800/s total=239,435,936
+[t=580s] list_objects 416 ops/s total=243,600 p50=1.97ms p99=6.34ms err=0 | keys_listed 416,300/s total=243,598,936
+[t=590s] list_objects 407 ops/s total=247,674 p50=1.97ms p99=6.46ms err=0 | keys_listed 407,400/s total=247,672,936
+[t=600s] list_objects 390 ops/s total=251,573 p50=2.08ms p99=6.72ms err=0 | keys_listed 389,900/s total=251,571,936
+[t=610s] list_objects 399 ops/s total=255,560 p50=1.97ms p99=6.59ms err=0 | keys_listed 398,700/s total=255,558,936
+[t=620s] list_objects 409 ops/s total=259,645 p50=2.00ms p99=6.72ms err=0 | keys_listed 408,500/s total=259,643,936
+[t=630s] list_objects 414 ops/s total=263,788 p50=1.90ms p99=6.46ms err=0 | keys_listed 414,300/s total=263,786,936
+[t=640s] list_objects 406 ops/s total=267,845 p50=2.00ms p99=6.34ms err=0 | keys_listed 405,700/s total=267,843,936
+[t=650s] list_objects 408 ops/s total=271,927 p50=2.00ms p99=6.59ms err=0 | keys_listed 408,200/s total=271,925,936
+[t=660s] list_objects 410 ops/s total=276,025 p50=1.97ms p99=6.46ms err=0 | keys_listed 409,800/s total=276,023,936
+[t=670s] list_objects 416 ops/s total=280,183 p50=1.94ms p99=6.34ms err=0 | keys_listed 415,800/s total=280,181,936
+[t=680s] list_objects 418 ops/s total=284,359 p50=1.94ms p99=6.34ms err=0 | keys_listed 417,600/s total=284,357,936
+[t=690s] list_objects 412 ops/s total=288,481 p50=1.94ms p99=6.72ms err=0 | keys_listed 412,200/s total=288,479,936
+[t=700s] list_objects 400 ops/s total=292,477 p50=2.08ms p99=6.34ms err=0 | keys_listed 399,600/s total=292,475,936
+[t=710s] list_objects 422 ops/s total=296,695 p50=1.87ms p99=6.46ms err=0 | keys_listed 421,800/s total=296,693,936
+[t=720s] list_objects 413 ops/s total=300,822 p50=2.03ms p99=6.21ms err=0 | keys_listed 412,700/s total=300,820,936
+[t=730s] list_objects 414 ops/s total=304,961 p50=1.97ms p99=6.34ms err=0 | keys_listed 413,900/s total=304,959,936
+[t=740s] list_objects 413 ops/s total=309,093 p50=2.00ms p99=6.21ms err=0 | keys_listed 413,200/s total=309,091,936
+[t=750s] list_objects 403 ops/s total=313,124 p50=1.97ms p99=6.59ms err=0 | keys_listed 403,100/s total=313,122,936
+[t=760s] list_objects 404 ops/s total=317,166 p50=1.94ms p99=6.85ms err=0 | keys_listed 404,187/s total=317,164,810
+[t=770s] list_objects 411 ops/s total=321,276 p50=2.00ms p99=6.59ms err=0 | keys_listed 411,000/s total=321,274,810
+[t=780s] list_objects 406 ops/s total=325,336 p50=1.94ms p99=6.85ms err=0 | keys_listed 406,000/s total=325,334,810
+[t=790s] list_objects 413 ops/s total=329,465 p50=2.00ms p99=6.46ms err=0 | keys_listed 412,900/s total=329,463,810
+[t=800s] list_objects 405 ops/s total=333,516 p50=2.08ms p99=6.34ms err=0 | keys_listed 405,100/s total=333,514,810
+[t=810s] list_objects 400 ops/s total=337,512 p50=1.97ms p99=6.98ms err=0 | keys_listed 399,600/s total=337,510,810
+[t=820s] list_objects 407 ops/s total=341,580 p50=2.00ms p99=6.72ms err=0 | keys_listed 406,800/s total=341,578,810
+[t=830s] list_objects 404 ops/s total=345,624 p50=1.94ms p99=6.59ms err=0 | keys_listed 404,400/s total=345,622,810
+[t=840s] list_objects 419 ops/s total=349,810 p50=1.90ms p99=6.34ms err=0 | keys_listed 418,600/s total=349,808,810
+[t=850s] list_objects 416 ops/s total=353,968 p50=1.97ms p99=6.21ms err=0 | keys_listed 415,800/s total=353,966,810
+[t=860s] list_objects 413 ops/s total=358,097 p50=1.94ms p99=6.46ms err=0 | keys_listed 412,900/s total=358,095,810
+[t=870s] list_objects 405 ops/s total=362,145 p50=1.94ms p99=6.72ms err=0 | keys_listed 404,800/s total=362,143,810
+[t=880s] list_objects 423 ops/s total=366,374 p50=1.90ms p99=6.34ms err=0 | keys_listed 422,900/s total=366,372,810
+[t=890s] list_objects 416 ops/s total=370,536 p50=1.90ms p99=6.85ms err=0 | keys_listed 416,200/s total=370,534,810
+[t=900s] list_objects 418 ops/s total=374,718 p50=1.90ms p99=6.46ms err=0 | keys_listed 418,200/s total=374,716,810
+[t=910s] list_objects 415 ops/s total=378,863 p50=2.03ms p99=6.34ms err=0 | keys_listed 414,500/s total=378,861,810
+[t=920s] list_objects 424 ops/s total=383,106 p50=1.97ms p99=6.34ms err=0 | keys_listed 424,300/s total=383,104,810
+[t=930s] list_objects 417 ops/s total=387,280 p50=1.97ms p99=6.34ms err=0 | keys_listed 417,400/s total=387,278,810
+[t=940s] list_objects 423 ops/s total=391,512 p50=1.94ms p99=6.34ms err=0 | keys_listed 423,200/s total=391,510,810
+[t=950s] list_objects 423 ops/s total=395,744 p50=1.84ms p99=6.08ms err=0 | keys_listed 423,200/s total=395,742,810
+[t=960s] list_objects 405 ops/s total=399,798 p50=1.97ms p99=6.72ms err=0 | keys_listed 405,400/s total=399,796,810
+[t=970s] list_objects 406 ops/s total=403,862 p50=2.08ms p99=6.59ms err=0 | keys_listed 406,400/s total=403,860,810
+[t=980s] list_objects 414 ops/s total=407,997 p50=1.97ms p99=6.34ms err=0 | keys_listed 413,500/s total=407,995,810
+[t=990s] list_objects 409 ops/s total=412,083 p50=1.94ms p99=6.34ms err=0 | keys_listed 408,600/s total=412,081,810
+[t=1000s] list_objects 415 ops/s total=416,235 p50=1.94ms p99=6.59ms err=0 | keys_listed 415,200/s total=416,233,810
+[t=1010s] list_objects 415 ops/s total=420,388 p50=1.97ms p99=6.46ms err=0 | keys_listed 415,300/s total=420,386,810
+[t=1020s] list_objects 408 ops/s total=424,464 p50=1.94ms p99=6.72ms err=0 | keys_listed 407,559/s total=424,462,397
+[t=1030s] list_objects 404 ops/s total=428,502 p50=1.97ms p99=6.46ms err=0 | keys_listed 403,800/s total=428,500,397
+[t=1040s] list_objects 409 ops/s total=432,594 p50=1.94ms p99=6.85ms err=0 | keys_listed 409,200/s total=432,592,397
+[t=1050s] list_objects 426 ops/s total=436,854 p50=1.87ms p99=6.34ms err=0 | keys_listed 426,000/s total=436,852,397
+[t=1060s] list_objects 423 ops/s total=441,084 p50=1.97ms p99=6.34ms err=0 | keys_listed 423,000/s total=441,082,397
+[t=1070s] list_objects 407 ops/s total=445,157 p50=2.00ms p99=6.46ms err=0 | keys_listed 407,300/s total=445,155,397
+[t=1080s] list_objects 432 ops/s total=449,474 p50=1.87ms p99=6.46ms err=0 | keys_listed 431,700/s total=449,472,397
+[t=1090s] list_objects 419 ops/s total=453,661 p50=1.90ms p99=6.59ms err=0 | keys_listed 418,700/s total=453,659,397
+[t=1100s] list_objects 407 ops/s total=457,727 p50=2.03ms p99=6.34ms err=0 | keys_listed 406,600/s total=457,725,397
+[t=1110s] list_objects 412 ops/s total=461,847 p50=2.08ms p99=6.21ms err=0 | keys_listed 412,000/s total=461,845,397
+[t=1120s] list_objects 410 ops/s total=465,946 p50=1.94ms p99=6.72ms err=0 | keys_listed 409,900/s total=465,944,397
+[t=1130s] list_objects 405 ops/s total=469,992 p50=1.94ms p99=6.72ms err=0 | keys_listed 404,600/s total=469,990,397
+[t=1140s] list_objects 416 ops/s total=474,156 p50=1.97ms p99=6.34ms err=0 | keys_listed 416,400/s total=474,154,397
+[t=1150s] list_objects 414 ops/s total=478,292 p50=1.97ms p99=6.34ms err=0 | keys_listed 413,600/s total=478,290,397
+[t=1160s] list_objects 423 ops/s total=482,526 p50=1.84ms p99=6.59ms err=0 | keys_listed 423,400/s total=482,524,397
+[t=1170s] list_objects 419 ops/s total=486,718 p50=1.97ms p99=6.21ms err=0 | keys_listed 419,200/s total=486,716,397
+[t=1180s] list_objects 413 ops/s total=490,844 p50=1.90ms p99=6.59ms err=0 | keys_listed 412,600/s total=490,842,397
+[t=1190s] list_objects 413 ops/s total=494,972 p50=1.94ms p99=6.46ms err=0 | keys_listed 412,800/s total=494,970,397
+[t=1200s] list_objects 357 ops/s total=494,973 p50=4.54ms p99=4.54ms err=0 | keys_listed 357,143/s total=494,971,397
+verifying...
+[verify 10s] 0 keys checked 0 keys/s
+[verify 20s] 41,845,699 / 2,000,000,000 keys (2.1%) ETA 15m36s 2,092,151 keys/s
+[verify 30s] 127,353,878 / 2,000,000,000 keys (6.4%) ETA 7m21s 4,244,916 keys/s
+[verify 40s] 168,983,858 / 2,000,000,000 keys (8.4%) ETA 7m13s 4,224,419 keys/s
+[verify 50s] 212,523,010 / 2,000,000,000 keys (10.6%) ETA 7m1s 4,250,303 keys/s
+[verify 1m0s] 212,523,010 / 2,000,000,000 keys (10.6%) ETA 8m25s 3,541,985 keys/s
+[verify 1m10s] 255,898,972 / 2,000,000,000 keys (12.8%) ETA 7m57s 3,655,631 keys/s
+[verify 1m20s] 297,553,427 / 2,000,000,000 keys (14.9%) ETA 7m38s 3,719,346 keys/s
+[verify 1m30s] 339,042,758 / 2,000,000,000 keys (17.0%) ETA 7m21s 3,767,108 keys/s
+[verify 1m40s] 380,141,295 / 2,000,000,000 keys (19.0%) ETA 7m6s 3,801,340 keys/s
+[verify 1m50s] 422,127,935 / 2,000,000,000 keys (21.1%) ETA 6m51s 3,837,482 keys/s
+[verify 2m0s] 467,942,607 / 2,000,000,000 keys (23.4%) ETA 6m33s 3,899,462 keys/s
+[verify 2m10s] 514,204,418 / 2,000,000,000 keys (25.7%) ETA 6m16s 3,955,367 keys/s
+[verify 2m20s] 560,418,836 / 2,000,000,000 keys (28.0%) ETA 6m0s 4,002,933 keys/s
+[verify 2m30s] 605,540,856 / 2,000,000,000 keys (30.3%) ETA 5m45s 4,036,908 keys/s
+[verify 2m40s] 650,809,373 / 2,000,000,000 keys (32.5%) ETA 5m32s 4,067,523 keys/s
+[verify 2m50s] 694,972,000 / 2,000,000,000 keys (34.7%) ETA 5m19s 4,088,033 keys/s
+[verify 3m0s] 740,911,376 / 2,000,000,000 keys (37.0%) ETA 5m6s 4,116,135 keys/s
+[verify 3m10s] 786,650,726 / 2,000,000,000 keys (39.3%) ETA 4m53s 4,140,225 keys/s
+[verify 3m20s] 831,472,010 / 2,000,000,000 keys (41.6%) ETA 4m41s 4,157,313 keys/s
+[verify 3m30s] 876,046,166 / 2,000,000,000 keys (43.8%) ETA 4m29s 4,171,625 keys/s
+[verify 3m40s] 920,680,984 / 2,000,000,000 keys (46.0%) ETA 4m18s 4,184,874 keys/s
+[verify 3m50s] 964,413,799 / 2,000,000,000 keys (48.2%) ETA 4m7s 4,193,080 keys/s
+[verify 4m0s] 1,008,172,235 / 2,000,000,000 keys (50.4%) ETA 3m56s 4,200,712 keys/s
+[verify 4m10s] 1,051,907,357 / 2,000,000,000 keys (52.6%) ETA 3m45s 4,207,596 keys/s
+[verify 4m20s] 1,095,718,883 / 2,000,000,000 keys (54.8%) ETA 3m35s 4,214,273 keys/s
+[verify 4m30s] 1,139,401,973 / 2,000,000,000 keys (57.0%) ETA 3m24s 4,219,976 keys/s
+[verify 4m40s] 1,183,293,242 / 2,000,000,000 keys (59.2%) ETA 3m13s 4,226,018 keys/s
+[verify 4m50s] 1,226,891,542 / 2,000,000,000 keys (61.3%) ETA 3m3s 4,230,630 keys/s
+[verify 5m0s] 1,270,882,224 / 2,000,000,000 keys (63.5%) ETA 2m52s 4,236,245 keys/s
+[verify 5m10s] 1,314,573,570 / 2,000,000,000 keys (65.7%) ETA 2m42s 4,240,542 keys/s
+[verify 5m20s] 1,357,576,284 / 2,000,000,000 keys (67.9%) ETA 2m31s 4,242,398 keys/s
+[verify 5m30s] 1,400,879,176 / 2,000,000,000 keys (70.0%) ETA 2m21s 4,245,067 keys/s
+[verify 5m40s] 1,444,050,000 / 2,000,000,000 keys (72.2%) ETA 2m11s 4,247,189 keys/s
+[verify 5m50s] 1,486,323,852 / 2,000,000,000 keys (74.3%) ETA 2m1s 4,246,612 keys/s
+[verify 6m0s] 1,529,161,814 / 2,000,000,000 keys (76.5%) ETA 1m51s 4,247,667 keys/s
+[verify 6m10s] 1,572,665,675 / 2,000,000,000 keys (78.6%) ETA 1m41s 4,250,426 keys/s
+[verify 6m20s] 1,615,644,825 / 2,000,000,000 keys (80.8%) ETA 1m30s 4,251,675 keys/s
+[verify 6m30s] 1,658,444,936 / 2,000,000,000 keys (82.9%) ETA 1m20s 4,252,404 keys/s
+[verify 6m40s] 1,701,486,595 / 2,000,000,000 keys (85.1%) ETA 1m10s 4,253,696 keys/s
+[verify 6m50s] 1,745,430,527 / 2,000,000,000 keys (87.3%) ETA 1m0s 4,257,140 keys/s
+[verify 7m0s] 1,788,166,827 / 2,000,000,000 keys (89.4%) ETA 50s 4,257,520 keys/s
+[verify 7m10s] 1,830,596,137 / 2,000,000,000 keys (91.5%) ETA 40s 4,257,177 keys/s
+[verify 7m20s] 1,872,591,247 / 2,000,000,000 keys (93.6%) ETA 30s 4,255,871 keys/s
+[verify 7m30s] 1,915,241,641 / 2,000,000,000 keys (95.8%) ETA 20s 4,256,081 keys/s
+[verify 7m40s] 1,958,416,288 / 2,000,000,000 keys (97.9%) ETA 10s 4,257,408 keys/s
+[verify 7m50s] 2,002,270,747 / 2,000,000,000 keys (100.1%) 4,260,133 keys/s
+[verify 8m0s] 2,045,391,319 / 2,000,000,000 keys (102.3%) 4,261,215 keys/s
+[verify 8m10s] 2,088,026,817 / 2,000,000,000 keys (104.4%) 4,261,262 keys/s
+[verify 8m20s] 2,131,192,985 / 2,000,000,000 keys (106.6%) 4,262,366 keys/s
+[verify 8m30s] 2,174,294,194 / 2,000,000,000 keys (108.7%) 4,263,312 keys/s
+[verify 8m40s] 2,217,189,098 / 2,000,000,000 keys (110.9%) 4,263,818 keys/s
+[verify 8m50s] 2,260,431,143 / 2,000,000,000 keys (113.0%) 4,264,954 keys/s
+[verify 9m0s] 2,304,586,431 / 2,000,000,000 keys (115.2%) 4,267,738 keys/s
+[verify 9m10s] 2,348,825,254 / 2,000,000,000 keys (117.4%) 4,270,584 keys/s
+[verify 9m20s] 2,392,677,693 / 2,000,000,000 keys (119.6%) 4,272,634 keys/s
+[verify 9m30s] 2,436,058,702 / 2,000,000,000 keys (121.8%) 4,273,777 keys/s
+[verify 9m40s] 2,479,759,233 / 2,000,000,000 keys (124.0%) 4,275,438 keys/s
+[verify 9m50s] 2,523,285,860 / 2,000,000,000 keys (126.2%) 4,276,741 keys/s
+[verify 10m0s] 2,566,362,242 / 2,000,000,000 keys (128.3%) 4,277,262 keys/s
+[verify 10m10s] 2,610,147,597 / 2,000,000,000 keys (130.5%) 4,278,916 keys/s
+[verify 10m20s] 2,653,910,505 / 2,000,000,000 keys (132.7%) 4,280,486 keys/s
+[verify 10m30s] 2,697,733,693 / 2,000,000,000 keys (134.9%) 4,282,109 keys/s
+[verify 10m40s] 2,742,847,996 / 2,000,000,000 keys (137.1%) 4,285,687 keys/s
+[verify 10m50s] 2,788,904,123 / 2,000,000,000 keys (139.4%) 4,290,613 keys/s
+[verify 11m0s] 2,834,050,850 / 2,000,000,000 keys (141.7%) 4,294,011 keys/s
+[verify 11m10s] 2,878,926,898 / 2,000,000,000 keys (143.9%) 4,296,895 keys/s
+[verify 11m20s] 2,923,881,632 / 2,000,000,000 keys (146.2%) 4,299,813 keys/s
+[verify 11m30s] 2,968,874,354 / 2,000,000,000 keys (148.4%) 4,302,704 keys/s
+[verify 11m40s] 3,014,054,866 / 2,000,000,000 keys (150.7%) 4,305,779 keys/s
+[verify 11m50s] 3,058,874,108 / 2,000,000,000 keys (152.9%) 4,308,261 keys/s
+[verify 12m0s] 3,103,953,091 / 2,000,000,000 keys (155.2%) 4,311,033 keys/s
+[verify 12m10s] 3,149,370,553 / 2,000,000,000 keys (157.5%) 4,314,197 keys/s
+[verify 12m20s] 3,194,093,251 / 2,000,000,000 keys (159.7%) 4,316,330 keys/s
+[verify 12m30s] 3,238,876,493 / 2,000,000,000 keys (161.9%) 4,318,489 keys/s
+[verify 12m40s] 3,284,018,138 / 2,000,000,000 keys (164.2%) 4,321,065 keys/s
+[verify 12m50s] 3,329,150,787 / 2,000,000,000 keys (166.5%) 4,323,561 keys/s
+[verify 13m0s] 3,374,551,873 / 2,000,000,000 keys (168.7%) 4,326,341 keys/s
+[verify 13m10s] 3,419,438,273 / 2,000,000,000 keys (171.0%) 4,328,391 keys/s
+[verify 13m20s] 3,464,075,005 / 2,000,000,000 keys (173.2%) 4,330,082 keys/s
+[verify 13m30s] 3,508,924,603 / 2,000,000,000 keys (175.4%) 4,332,001 keys/s
+[verify 13m40s] 3,554,201,214 / 2,000,000,000 keys (177.7%) 4,334,381 keys/s
+[verify 13m50s] 3,599,161,128 / 2,000,000,000 keys (180.0%) 4,336,331 keys/s
+[verify 14m0s] 3,644,226,251 / 2,000,000,000 keys (182.2%) 4,338,354 keys/s
+[verify 14m10s] 3,689,507,738 / 2,000,000,000 keys (184.5%) 4,340,586 keys/s
+[verify 14m20s] 3,734,153,587 / 2,000,000,000 keys (186.7%) 4,342,030 keys/s
+[verify 14m30s] 3,778,579,492 / 2,000,000,000 keys (188.9%) 4,343,185 keys/s
+[verify 14m40s] 3,823,672,645 / 2,000,000,000 keys (191.2%) 4,345,073 keys/s
+[verify 14m50s] 3,868,583,207 / 2,000,000,000 keys (193.4%) 4,346,713 keys/s
+[verify 15m0s] 3,913,860,998 / 2,000,000,000 keys (195.7%) 4,348,729 keys/s
+[verify 15m10s] 3,959,108,637 / 2,000,000,000 keys (198.0%) 4,350,660 keys/s
+[verify 15m20s] 4,004,218,642 / 2,000,000,000 keys (200.2%) 4,352,402 keys/s
+[verify 15m30s] 4,049,700,835 / 2,000,000,000 keys (202.5%) 4,354,511 keys/s
+[verify 15m40s] 4,095,200,316 / 2,000,000,000 keys (204.8%) 4,356,586 keys/s
+[verify 15m50s] 4,140,142,269 / 2,000,000,000 keys (207.0%) 4,358,035 keys/s
+[verify 16m0s] 4,184,516,664 / 2,000,000,000 keys (209.2%) 4,358,862 keys/s
+[verify 16m10s] 4,229,678,468 / 2,000,000,000 keys (211.5%) 4,360,486 keys/s
+[verify 16m20s] 4,274,574,330 / 2,000,000,000 keys (213.7%) 4,361,802 keys/s
+[verify 16m30s] 4,319,385,337 / 2,000,000,000 keys (216.0%) 4,363,007 keys/s
+[verify 16m40s] 4,364,408,488 / 2,000,000,000 keys (218.2%) 4,364,399 keys/s
+[verify 16m50s] 4,409,793,974 / 2,000,000,000 keys (220.5%) 4,366,123 keys/s
+[verify 17m0s] 4,454,245,085 / 2,000,000,000 keys (222.7%) 4,366,901 keys/s
+[verify 17m10s] 4,498,369,690 / 2,000,000,000 keys (224.9%) 4,367,345 keys/s
+[verify 17m20s] 4,542,859,977 / 2,000,000,000 keys (227.1%) 4,368,127 keys/s
+[verify 17m30s] 4,587,759,655 / 2,000,000,000 keys (229.4%) 4,369,286 keys/s
+[verify 17m40s] 4,631,954,464 / 2,000,000,000 keys (231.6%) 4,369,760 keys/s
+[verify 17m50s] 4,676,416,477 / 2,000,000,000 keys (233.8%) 4,370,474 keys/s
+[verify 18m0s] 4,721,752,083 / 2,000,000,000 keys (236.1%) 4,371,984 keys/s
+[verify 18m10s] 4,765,893,902 / 2,000,000,000 keys (238.3%) 4,372,372 keys/s
+[verify 18m20s] 4,810,036,372 / 2,000,000,000 keys (240.5%) 4,372,752 keys/s
+[verify 18m30s] 4,854,876,754 / 2,000,000,000 keys (242.7%) 4,373,755 keys/s
+[verify 18m40s] 4,899,715,182 / 2,000,000,000 keys (245.0%) 4,374,742 keys/s
+[verify 18m50s] 4,944,417,068 / 2,000,000,000 keys (247.2%) 4,375,581 keys/s
+[verify 19m0s] 4,989,368,709 / 2,000,000,000 keys (249.5%) 4,376,631 keys/s
+[verify 19m10s] 5,032,767,815 / 2,000,000,000 keys (251.6%) 4,376,311 keys/s
+[verify 19m20s] 5,078,210,000 / 2,000,000,000 keys (253.9%) 4,377,759 keys/s
+[verify 19m30s] 5,124,097,674 / 2,000,000,000 keys (256.2%) 4,379,566 keys/s
+[verify 19m40s] 5,169,891,480 / 2,000,000,000 keys (258.5%) 4,381,257 keys/s
+[verify 19m50s] 5,216,353,036 / 2,000,000,000 keys (260.8%) 4,383,482 keys/s
+[verify 20m0s] 5,261,805,621 / 2,000,000,000 keys (263.1%) 4,384,830 keys/s
+[verify 20m10s] 5,307,784,566 / 2,000,000,000 keys (265.4%) 4,386,595 keys/s
+[verify 20m20s] 5,354,070,567 / 2,000,000,000 keys (267.7%) 4,388,574 keys/s
+[verify 20m30s] 5,400,033,168 / 2,000,000,000 keys (270.0%) 4,390,263 keys/s
+[verify 20m40s] 5,445,820,398 / 2,000,000,000 keys (272.3%) 4,391,784 keys/s
+[verify 20m50s] 5,491,820,038 / 2,000,000,000 keys (274.6%) 4,393,450 keys/s
+[verify 21m0s] 5,537,999,567 / 2,000,000,000 keys (276.9%) 4,395,231 keys/s
+[verify 21m10s] 5,584,112,319 / 2,000,000,000 keys (279.2%) 4,396,932 keys/s
+[verify 21m20s] 5,629,673,569 / 2,000,000,000 keys (281.5%) 4,398,181 keys/s
+[verify 21m30s] 5,675,260,148 / 2,000,000,000 keys (283.8%) 4,399,419 keys/s
+[verify 21m40s] 5,721,215,342 / 2,000,000,000 keys (286.1%) 4,400,927 keys/s
+[verify 21m50s] 5,766,837,944 / 2,000,000,000 keys (288.3%) 4,402,159 keys/s
+[verify 22m0s] 5,812,284,556 / 2,000,000,000 keys (290.6%) 4,403,239 keys/s
+[verify 22m10s] 5,858,270,796 / 2,000,000,000 keys (292.9%) 4,404,708 keys/s
+[verify 22m20s] 5,903,515,256 / 2,000,000,000 keys (295.2%) 4,405,601 keys/s
+[verify 22m30s] 5,948,468,898 / 2,000,000,000 keys (297.4%) 4,406,270 keys/s
+[verify 22m40s] 5,993,656,486 / 2,000,000,000 keys (299.7%) 4,407,097 keys/s
+[verify 22m50s] 6,038,782,036 / 2,000,000,000 keys (301.9%) 4,407,863 keys/s
+[verify 23m0s] 6,083,178,496 / 2,000,000,000 keys (304.2%) 4,408,095 keys/s
+[verify 23m10s] 6,127,872,397 / 2,000,000,000 keys (306.4%) 4,408,537 keys/s
+[verify 23m20s] 6,173,086,797 / 2,000,000,000 keys (308.7%) 4,409,343 keys/s
+[verify 23m30s] 6,217,861,464 / 2,000,000,000 keys (310.9%) 4,409,826 keys/s
+[verify 23m40s] 6,262,897,777 / 2,000,000,000 keys (313.1%) 4,410,484 keys/s
+[verify 23m50s] 6,307,829,815 / 2,000,000,000 keys (315.4%) 4,411,063 keys/s
+[verify 24m0s] 6,353,554,975 / 2,000,000,000 keys (317.7%) 4,412,188 keys/s
+[verify 24m10s] 6,399,602,881 / 2,000,000,000 keys (320.0%) 4,413,513 keys/s
+[verify 24m20s] 6,445,700,099 / 2,000,000,000 keys (322.3%) 4,414,858 keys/s
+[verify 24m30s] 6,491,335,749 / 2,000,000,000 keys (324.6%) 4,415,869 keys/s
+[verify 24m40s] 6,536,439,842 / 2,000,000,000 keys (326.8%) 4,416,507 keys/s
+[verify 24m50s] 6,581,686,686 / 2,000,000,000 keys (329.1%) 4,417,233 keys/s
+[verify 25m0s] 6,627,201,781 / 2,000,000,000 keys (331.4%) 4,418,128 keys/s
+[verify 25m10s] 6,673,441,357 / 2,000,000,000 keys (333.7%) 4,419,492 keys/s
+[verify 25m20s] 6,719,300,711 / 2,000,000,000 keys (336.0%) 4,420,586 keys/s
+[verify 25m30s] 6,763,991,267 / 2,000,000,000 keys (338.2%) 4,420,905 keys/s
+[verify 25m40s] 6,786,058,461 / 2,000,000,000 keys (339.3%) 4,406,525 keys/s
+[verify 25m50s] 6,805,691,333 / 2,000,000,000 keys (340.3%) 4,390,762 keys/s
+[verify 26m0s] 6,825,212,641 / 2,000,000,000 keys (341.3%) 4,375,131 keys/s
+[verify 26m10s] 6,844,741,870 / 2,000,000,000 keys (342.2%) 4,359,703 keys/s
+[verify 26m20s] 6,864,066,593 / 2,000,000,000 keys (343.2%) 4,344,340 keys/s
+[verify 26m30s] 6,883,756,448 / 2,000,000,000 keys (344.2%) 4,329,403 keys/s
+[verify 26m40s] 6,903,356,743 / 2,000,000,000 keys (345.2%) 4,314,592 keys/s
+[verify 26m50s] 6,922,836,492 / 2,000,000,000 keys (346.1%) 4,299,894 keys/s
+[verify 27m0s] 6,942,291,709 / 2,000,000,000 keys (347.1%) 4,285,359 keys/s
+[verify 27m10s] 6,961,745,641 / 2,000,000,000 keys (348.1%) 4,271,004 keys/s
+[verify 27m20s] 6,981,217,879 / 2,000,000,000 keys (349.1%) 4,256,835 keys/s
+[verify 27m30s] 7,000,924,962 / 2,000,000,000 keys (350.0%) 4,242,981 keys/s
+[verify 27m40s] 7,020,271,949 / 2,000,000,000 keys (351.0%) 4,229,074 keys/s
+[verify 27m50s] 7,039,622,183 / 2,000,000,000 keys (352.0%) 4,215,337 keys/s
+[verify 28m0s] 7,059,165,641 / 2,000,000,000 keys (353.0%) 4,201,881 keys/s
+[verify 28m10s] 7,078,680,556 / 2,000,000,000 keys (353.9%) 4,188,562 keys/s
+[verify 28m20s] 7,097,981,290 / 2,000,000,000 keys (354.9%) 4,175,280 keys/s
+[verify 28m30s] 7,117,385,496 / 2,000,000,000 keys (355.9%) 4,162,210 keys/s
+[verify 28m40s] 7,136,813,938 / 2,000,000,000 keys (356.8%) 4,149,306 keys/s
+[verify 28m50s] 7,156,172,641 / 2,000,000,000 keys (357.8%) 4,136,511 keys/s
+[verify 29m0s] 7,175,579,453 / 2,000,000,000 keys (358.8%) 4,123,893 keys/s
+[verify 29m10s] 7,194,912,641 / 2,000,000,000 keys (359.7%) 4,111,373 keys/s
+[verify 29m20s] 7,214,260,641 / 2,000,000,000 keys (360.7%) 4,099,008 keys/s
+[verify 29m30s] 7,233,882,530 / 2,000,000,000 keys (361.7%) 4,086,936 keys/s
+[verify 29m40s] 7,253,544,821 / 2,000,000,000 keys (362.7%) 4,075,020 keys/s
+[verify 29m50s] 7,273,089,416 / 2,000,000,000 keys (363.7%) 4,063,173 keys/s
+[verify 30m0s] 7,292,661,976 / 2,000,000,000 keys (364.6%) 4,051,475 keys/s
+[verify 30m10s] 7,312,168,984 / 2,000,000,000 keys (365.6%) 4,039,869 keys/s
+[verify 30m20s] 7,330,607,160 / 2,000,000,000 keys (366.5%) 4,027,801 keys/s
+[verify 30m30s] 7,346,929,160 / 2,000,000,000 keys (367.3%) 4,014,712 keys/s
+
+=== run-list-objects summary ===
+  list_objects  ops=494,973  412 ops/s  mean=2.37ms p50=1.97ms p90=3.62ms p99=6.46ms p999=7.74ms max=24.3ms  errors=0
+  keys_listed   total=494,971,397  412,475/s
+  fdb disk used: start=8.18TB  end=8.18TB  (+2.79GB)
+  verify: PASS (1 buckets, 7357594600 keys checked, 0 missing, 0 duplicates, took 30m35.887s)
+  RESULT: OK

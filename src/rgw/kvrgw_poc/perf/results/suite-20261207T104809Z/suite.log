@@ -1,0 +1,13 @@
+10:48:09 suite suite-20261207T104809Z: load, run-put-object run-list-objects-single-thread run-list-objects run-list-delete-multi
+10:48:09 extra args:  ; report args: <per command defaults>
+10:48:09 === 00-load: kvrgw-perf   --yes --run-dir /work/perf-results/suite-20261207T104809Z/00-load load
+15:24:46 00-load exit status 0
+15:24:46 === 01-run-put-object: kvrgw-perf   --yes --run-dir /work/perf-results/suite-20261207T104809Z/01-run-put-object run-put-object
+03:55:45 01-run-put-object exit status 0
+03:55:46 === 02-run-list-objects-single-thread: kvrgw-perf  --single-thread-mode --yes --run-dir /work/perf-results/suite-20261207T104809Z/02-run-list-objects-single-thread run-list-objects
+04:46:24 02-run-list-objects-single-thread exit status 0
+04:46:25 === 03-run-list-objects: kvrgw-perf   --yes --run-dir /work/perf-results/suite-20261207T104809Z/03-run-list-objects run-list-objects
+05:36:19 03-run-list-objects exit status 0
+05:36:19 === 04-run-list-delete-multi: kvrgw-perf   --yes --run-dir /work/perf-results/suite-20261207T104809Z/04-run-list-delete-multi run-list-delete-multi
+17:54:10 04-run-list-delete-multi exit status 1
+17:54:11 04-run-list-delete-multi: report failed

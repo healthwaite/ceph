@@ -1,0 +1,4 @@
+P: lanes = 255 (KVRGW_LANE_COUNT)
+[34mSet FDB_NET_OPTION_KNOB: reply_byte_limit=4194304[0m
+kv-rgw backend rgw_id=65
+kvrgw-perf-worker listening on 127.0.0.1:19090
