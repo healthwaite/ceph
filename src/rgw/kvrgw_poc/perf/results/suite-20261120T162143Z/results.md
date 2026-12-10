@@ -66,10 +66,10 @@ following form:
 <random prefix: 200 chars><id: 20 decimal digits, zero padded>
 ```
 
-This gives a total size fo 220 bytes. `id` runs from 0 to 1 billion - 1.  The
+This gives a total size of 220 bytes. `id` runs from 0 to 1 billion - 1.  The
 random prefix is seeded with the id, so the key for an id never changes.  The
-ids are split into 10 contiguous blocks: bucket `b` holds ids `b * 100M` to `(b
-+ 1) * 100M - 1`.  The key order in a bucket is therefore not the id order the
+ids are split into 10 contiguous blocks: bucket `b` holds ids `b * 100M` to
+`(b + 1) * 100M - 1`.  The key order in a bucket is therefore not the id order: the
 prefix is random.
 
 For readability, the examples below use `padding_bytes = 8` instead of 200:
